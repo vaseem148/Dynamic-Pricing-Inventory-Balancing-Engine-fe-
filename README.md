@@ -160,9 +160,10 @@ pnpm screenshots                   # the pictures of this page
 ```
 
 - **The examples answer like the server** and remember what somebody decides, so a test clicks through a page instead of checking a drawing of it, and breaks when the contract changes.
-- **The drive** ([`scripts/drive.mjs`](scripts/drive.mjs)) follows one price from the proposal to the shelf, with a second tab that has to learn of it by itself, looks at the desk as each of the four roles, lets a
-  [manager](scripts/manager.mjs) and a [store manager](scripts/labels.mjs) do their morning with the keyboard only, and then opens [every page](scripts/everywhere.mjs) in both languages, wide and light, narrow and dark: no error in the console, no word of the other language, nothing unfilled, nothing wider than the
-  screen, nothing serious or critical that axe finds.
+- **The drive** ([`scripts/drive.mjs`](scripts/drive.mjs)) follows one price from the proposal to the shelf, with a second tab that has to learn of it by itself, looks at the desk as each of the four roles, and lets a
+  [manager](scripts/manager.mjs) and a [store manager](scripts/labels.mjs) do their morning with the keyboard only. Then it [uses the other pages](scripts/goods.mjs) in English on a wide screen and in Arabic on a phone: approves markdowns and takes them back, sends a lorry, runs an experiment for two nights, starts the
+  laboratory, moves a rule. At the end it opens [every page](scripts/everywhere.mjs) in both languages, wide and light, narrow and dark: no error in the console, no word of the other language, nothing unfilled, nothing wider than the screen, nothing serious or critical that axe finds.
+- **One whole drive an hour:** it opens 13 desks, and the server gives one address no more than 20 in that time. Parts alone need fewer: `pnpm drive --only fresh,rules`.
 
 ## Deploy
 

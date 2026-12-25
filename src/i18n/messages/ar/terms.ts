@@ -30,7 +30,7 @@ export const terms = {
   'terms.rule.permission': 'إذن الوزارة',
   'terms.rule.stock': 'المخزون',
   'terms.rule.price_level': 'مستوى الأسعار',
-  'terms.rule.labels_per_night': 'ملصقات الليلة',
+  'terms.rule.labels_per_night': 'بطاقات الليلة',
 
   'terms.driver.cost_up': 'ارتفعت التكلفة',
   'terms.driver.cost_down': 'انخفضت التكلفة',

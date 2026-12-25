@@ -58,21 +58,6 @@ export function PlanSheet({
   // The answer is worked out anew for each price, so the slider has to rest before the question goes out.
   const wanted = plan ? JSON.stringify(plan) : '';
   const settled = useSettled(wanted, 350);
-  const preview = useQuery({
-    ...experimentPlanQuery(
-      settled ? (JSON.parse(settled) as Api['PlanExperiment']) : { product_id: 0, b_fils: 1, days: 28 },
-    ),
-    enabled: settled !== '',
-    placeholderData: keepPreviousData,
-  });
-  const current = settled === wanted && !preview.isPlaceholderData;
-  /** Which rule it is, so that another price or another product can be chosen. */
-  const refusal = (error: unknown) => {
-    const rule = ruleOf(error);
-    if (rule) return t('experiments.against', { rule: t(`terms.rule.${rule}`) });
-    const nothing = error instanceof ApiProblem && error.fields.some((one) => one.code === 'no_experiment');
-    return nothing ? t('experiments.nothingToCompare') : say(error);
-  };
   const start = useMutation({
     ...startExperiment(client),
     onSuccess: (experiment) => {
@@ -85,6 +70,22 @@ export function PlanSheet({
       toast.failed(say(error));
     },
   });
+  const preview = useQuery({
+    ...experimentPlanQuery(
+      settled ? (JSON.parse(settled) as Api['PlanExperiment']) : { product_id: 0, b_fils: 1, days: 28 },
+    ),
+    // Once it is started, the same question would be answered with: there is an experiment already.
+    enabled: settled !== '' && !start.isPending && !start.isSuccess,
+    placeholderData: keepPreviousData,
+  });
+  const current = settled === wanted && !preview.isPlaceholderData;
+  /** Which rule it is, so that another price or another product can be chosen. */
+  const refusal = (error: unknown) => {
+    const rule = ruleOf(error);
+    if (rule) return t('experiments.against', { rule: t(`terms.rule.${rule}`) });
+    const nothing = error instanceof ApiProblem && error.fields.some((one) => one.code === 'no_experiment');
+    return nothing ? t('experiments.nothingToCompare') : say(error);
+  };
 
   return (
     <Sheet

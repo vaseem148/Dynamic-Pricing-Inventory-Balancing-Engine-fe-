@@ -1,8 +1,10 @@
 // Uses the running site like a visitor would, against the real API.
-//   API and web started, then:  pnpm drive [--only language,phone,story,roles,everywhere] [--base http://localhost:3020]
+//   API and web started, then:  pnpm drive [--only language,phone,story,fresh,rules] [--base http://localhost:3020]
+// A whole drive opens 13 desks, and the server gives one address no more than 20 in an hour.
 import assert from 'node:assert/strict';
 import { baseUrl, launch, option, watch } from './browser.mjs';
 import { everywhere } from './everywhere.mjs';
+import { goods } from './goods.mjs';
 import { labels } from './labels.mjs';
 import { roles, story } from './story.mjs';
 import { prices, products, today, welcome } from './manager.mjs';
@@ -82,6 +84,7 @@ const parts = {
   today: () => today(base, ok),
   prices: () => prices(base, ok),
   products: () => products(base, ok),
+  ...goods(base, ok),
   everywhere: () => everywhere(base, ok),
 };
 

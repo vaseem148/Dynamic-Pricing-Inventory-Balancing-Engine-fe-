@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Api } from '~/lib/api/client';
@@ -10,8 +10,8 @@ vi.mock('@tanstack/react-router', () => ({
   Link: ({ children }: { children: string }) => <a>{children}</a>,
 }));
 
-function Fresh() {
-  const [search, setSearch] = useState<FreshSearch>({});
+function Fresh({ first = {} }: { first?: FreshSearch }) {
+  const [search, setSearch] = useState(first);
   return <FreshPage search={search} onSearch={setSearch} />;
 }
 const plans = () => get<Api['MarkdownList']>('/markdowns');
@@ -55,6 +55,26 @@ describe('goods that go off soon', () => {
     expect(await screen.findByText('2 plans are open again.')).toBeVisible();
     expect(sent()[1]?.body).toEqual({ ids, decision: 'reopen' });
     expect(await stateOf()).toEqual(['open', 'open']);
+  });
+
+  it('say what a yes allows where that is more than the plan shows', async () => {
+    await visit(<Fresh />);
+    const { items } = await plans();
+    const planned = (row: Api['MarkdownRow']) => Math.max(...row.steps.map((step) => step.percent_off));
+    const wider = items.find((row) => row.at_most_percent > planned(row));
+    const equal = items.find((row) => row.at_most_percent === planned(row));
+    const limit = /^If fewer are sold than expected, more comes off: (\d+)% at most/;
+
+    cleanup();
+    await visit(<Fresh first={{ plan: wider?.id }} />);
+    const line = await within(await screen.findByRole('dialog')).findByText(limit);
+    expect(limit.exec(line.textContent)?.[1]).toBe(String(wider?.at_most_percent));
+
+    cleanup();
+    await visit(<Fresh first={{ plan: equal?.id }} />);
+    const sheet = within(await screen.findByRole('dialog'));
+    expect(await sheet.findByText(/^These packs should bring/)).toBeVisible();
+    expect(sheet.queryByText(limit)).toBeNull();
   });
 
   it('ask once more before everything is approved', async () => {

@@ -63,7 +63,7 @@ export const experiments = {
   },
   'experiments.noAlarms': 'هذه المرة ما كان المدى الضيق ليخدع أحدًا.',
   'experiments.noDays': 'لا يوم مبيعات بعد',
-  'experiments.noDaysWhy': 'تتغير الملصقات صباح الغد، وتصل الأرقام الأولى في المساء التالي.',
+  'experiments.noDaysWhy': 'تتغير البطاقات صباح الغد، وتصل الأرقام الأولى في المساء التالي.',
   'experiments.numbers': 'الأرقام',
   'experiments.unitsSold': 'الوحدات المباعة مع B',
   'experiments.noise': 'التشويش المُزال',
