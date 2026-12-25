@@ -28,11 +28,15 @@ export async function launch({ language = 'en-US' } = {}) {
   return puppeteer.launch({ executablePath, headless: true, args, protocolTimeout: 45_000 });
 }
 
+// What a computer without a graphics card (GitHub's) says about its own speed while it draws the map.
+const slowGraphics = /GL Driver Message \(OpenGL, Performance/;
+
 /** Errors, warnings and failed requests of a page. A visitor would not notice; we want to. */
 export function watch(page) {
   const problems = [];
   page.on('console', (message) => {
     if (!['error', 'warn'].includes(message.type())) return;
+    if (slowGraphics.test(message.text())) return;
     problems.push(`${message.text().slice(0, 300)} (${message.location().url ?? 'no address'})`);
   });
   page.on('pageerror', (error) => problems.push(String(error).slice(0, 300)));
