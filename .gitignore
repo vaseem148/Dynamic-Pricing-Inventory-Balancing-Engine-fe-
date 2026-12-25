@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/.output/
+/.nitro/
+/.tanstack/
+/.vercel/
+/dist/
+
+# Tool caches
+/coverage/
+/.vite/
+*.tsbuildinfo
+
+# Secrets (the template stays in git)
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

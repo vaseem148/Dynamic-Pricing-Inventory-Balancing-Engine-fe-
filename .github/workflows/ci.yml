@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Each step says on the page of the run what is wrong; nobody has to look for it in a log.
+      - name: Format
+        shell: bash
+        run: |
+          pnpm format:check 2>&1 | tee format.txt && exit 0
+          sed -n 's/^\[warn\] \(.*\..*\)$/::error file=\1,title=Format::Run pnpm format/p' format.txt
+          exit 1
+      - name: Linter
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck
+      - name: Tests
+        run: pnpm test
+
+  # The built site as a visitor gets it, in a real browser: with the examples from fixtures/, so it needs no server.
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Build with the examples
+        run: EXAMPLES=1 pnpm build
+      - name: Both languages, a phone, the four roles, every page
+        shell: bash
+        run: |
+          pnpm start > site.txt 2>&1 &
+          timeout 60 bash -c 'until curl -sf -o /dev/null http://localhost:3020/; do sleep 1; done'
+          pnpm drive --only language,phone,roles,everywhere 2>&1 | tee drive.txt && exit 0
+          echo "::error title=Browser::$(grep -vE '^ +ok ' drive.txt | tail -25 | head -c 3000 | sed ':a;N;$!ba;s/\n/%0A/g')"
+          tail -30 site.txt
+          exit 1

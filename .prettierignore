@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+.output
+.nitro
+.tanstack
+.vercel
+src/routeTree.gen.ts
+src/lib/api/schema.d.ts
+docs/screenshots
+src/examples/catalogue.json
+src/components/welcome/samples.json

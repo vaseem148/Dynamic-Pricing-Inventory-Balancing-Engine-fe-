@@ -1,0 +1,60 @@
+import type { terms as english } from '../en/terms';
+import type { InArabic } from '../message';
+
+export const terms = {
+  'terms.role.analyst': 'محلل التسعير',
+  'terms.role.manager': 'مدير التسعير',
+  'terms.role.store': 'مدير المتجر',
+  'terms.role.viewer': 'مشاهد',
+  'terms.role.system': 'ثمن',
+
+  'terms.event.ramadan': 'رمضان',
+  'terms.event.eid_al_fitr': 'عيد الفطر',
+  'terms.event.eid_al_adha': 'عيد الأضحى',
+  'terms.event.shopping_festival': 'مهرجان دبي للتسوق',
+  'terms.event.summer_surprises': 'مفاجآت صيف دبي',
+  'terms.event.white_friday': 'الجمعة البيضاء',
+  'terms.event.back_to_school': 'العودة إلى المدارس',
+  'terms.event.national_day': 'اليوم الوطني',
+  'terms.event.pay_day': 'أيام الرواتب',
+  'terms.event.heat': 'حر الصيف',
+
+  'terms.emirate.dubai': 'دبي',
+  'terms.emirate.sharjah': 'الشارقة',
+  'terms.emirate.abu_dhabi': 'أبوظبي',
+
+  'terms.rule.least_margin': 'أقل هامش',
+  'terms.rule.largest_step': 'أكبر خطوة',
+  'terms.rule.rest_days': 'مهلة بين تغييرين',
+  'terms.rule.known_value': 'الأسعار المعروفة',
+  'terms.rule.permission': 'إذن الوزارة',
+  'terms.rule.stock': 'المخزون',
+  'terms.rule.price_level': 'مستوى الأسعار',
+  'terms.rule.labels_per_night': 'ملصقات الليلة',
+
+  'terms.driver.cost_up': 'ارتفعت التكلفة',
+  'terms.driver.cost_down': 'انخفضت التكلفة',
+  'terms.driver.loyal_buyers': 'قليلون سيتخلون عنه',
+  'terms.driver.brings_customers': 'يجلب الزبائن',
+  'terms.driver.careful_buyers': 'المشترون يراقبون هذا السعر',
+  'terms.driver.rivals_higher': 'الآخرون أغلى',
+  'terms.driver.rivals_lower': 'الآخرون أرخص',
+  'terms.driver.stock_high': 'المخزون أكثر من اللازم',
+  'terms.driver.stock_low': 'المخزون قليل',
+  'terms.driver.event_near': 'مناسبة تقترب',
+  'terms.driver.margin_thin': 'هامش ضيق',
+
+  'terms.reason.too_risky': 'مخاطرة كبيرة',
+  'terms.reason.bad_moment': 'توقيت غير مناسب',
+  'terms.reason.supplier_talks': 'مفاوضات مع المورّد',
+  'terms.reason.customer_trust': 'ثقة العملاء',
+  'terms.reason.other': 'سبب آخر',
+
+  'terms.per.kg': 'كجم',
+  'terms.per.L': 'لتر',
+  'terms.per.g': 'جم',
+  'terms.per.100 g': '100 جم',
+  'terms.per.100 ml': '100 مل',
+  'terms.per.piece': 'قطعة',
+  'terms.per.100 pieces': '100 قطعة',
+} satisfies InArabic<typeof english>;
